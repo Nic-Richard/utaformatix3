@@ -51,7 +51,7 @@ enum class Format(
             core.io.Vprx.parse(files.first(), params)
         },
         generator = { project, features ->
-            core.io.VprxWriter.generate(project, features)
+            core.io.Vprx.generate(project, features)
         },
         possibleLyricsTypes = listOf(RomajiCv, KanaCv),
         availableFeaturesForGeneration = listOf(ConvertPitch, ConvertPhonemes),

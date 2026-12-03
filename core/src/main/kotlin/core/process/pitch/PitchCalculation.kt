@@ -59,15 +59,15 @@ private fun Pitch.convertRelativity(
         }
     }
 
-internal fun Pitch.getRelativeDataWithNoteBoundaries(notes: List<Note>): List<Pair<Long, Double>>? {
-    if (!isAbsolute) return getRelativeData(notes)
-    return copy(data = data.withNoteBoundaryPoints(notes.getBorders())).getRelativeData(notes)
+// Samples on both sides of each border keep an interpolated curve intact when converted to relative pitch.
+internal fun Pitch.withNoteBoundaryPoints(notes: List<Note>): Pitch {
+    if (!isAbsolute || notes.isEmpty()) return this
+    return copy(data = data.withNoteBoundaryPoints(notes.getBorders()))
 }
 
 private fun List<Pair<Long, Double?>>.withNoteBoundaryPoints(borders: List<Long>): List<Pair<Long, Double?>> {
     val extra = mutableMapOf<Long, Double>()
     for (border in borders) {
-        // A relative curve needs a sample on each side before the reference note changes.
         for (tick in (border - 1)..border) {
             val index = firstIndexAtOrAfter(tick)
             val nextPoint = getOrNull(index) ?: continue

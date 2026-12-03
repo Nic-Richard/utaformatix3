@@ -687,6 +687,13 @@ enum class Strings(
         ru = "Проект для VOCALOID5",
         fr = "Projet pour VOCALOID5",
     ),
+    VprxFormatDescription(
+        en = "Project for VOCALOID7",
+        ja = "VOCALOID7 プロジェクト",
+        zhCN = "VOCALOID7 工程",
+        ru = "Проект для VOCALOID7",
+        fr = "Projet pour VOCALOID7",
+    ),
     UstFormatDescription(
         en = "Project for UTAU",
         ja = "UTAU プロジェクト",

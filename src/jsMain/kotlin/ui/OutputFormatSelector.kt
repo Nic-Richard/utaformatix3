@@ -189,6 +189,7 @@ private val Format.description: String?
             VocaloidMid -> Strings.VocaloidMidiFormatDescription
             Vsqx -> Strings.VsqxFormatDescription
             Vpr -> Strings.VprFormatDescription
+            Vprx -> Strings.VprxFormatDescription
             Ust -> Strings.UstFormatDescription
             Ustx -> Strings.UstxFormatDescription
             Ccs -> Strings.CcsFormatDescription
@@ -197,7 +198,7 @@ private val Format.description: String?
             MusicXml -> Strings.MusicXmlFormatDescription
             Dv -> Strings.DvFormatDescription
             Vsq -> Strings.VsqFormatDescription
-            Ppsf, Vprx -> null
+            Ppsf -> null
             StandardMid -> Strings.StandardMidDescription
             UfData -> Strings.UfDataFormatDescription
             Tssln -> Strings.VoiSonaFormatDescription
