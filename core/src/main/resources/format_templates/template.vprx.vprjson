@@ -58,6 +58,7 @@
               "duration": 0,
               "number": 60,
               "lyric": "",
+              "phoneme": "a",
               "velocity": 64,
               "exp": { "accent": 50, "decay": 50, "bendDepth": 0, "bendLength": 0, "opening": 127 },
               "aiExp": {

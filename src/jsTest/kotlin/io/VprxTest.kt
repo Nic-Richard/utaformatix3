@@ -2,6 +2,7 @@ package io
 
 import core.exception.IllegalFileException
 import core.external.JsZip
+import core.model.ExportNotification
 import core.model.ExportResult
 import core.model.FeatureConfig
 import core.model.Format
@@ -286,6 +287,40 @@ class VprxTest {
         }
 
     @Test
+    fun testGenerateGivesEveryNoteAPhoneme() =
+        GlobalScope.promise {
+            val original = Format.Vprx.parser(listOf(twoNoteFile()), params)
+            val track = original.tracks.single()
+            val notes = listOf(track.notes[0].copy(phoneme = null), track.notes[1].copy(phoneme = "i"))
+            val source = original.copy(format = Format.UfData, tracks = listOf(track.copy(notes = notes)))
+            val output = Format.Vprx.generator(source, emptyList())
+            val zip = JsZip().loadAsync(output.blob).await()
+            val sequence = checkNotNull(zip.file("Project/sequence.json")).async("string").await() as String
+            val exportedNotes =
+                Json
+                    .parseToJsonElement(sequence)
+                    .jsonObject
+                    .getValue("tracks")
+                    .jsonArray
+                    .single()
+                    .jsonObject
+                    .getValue("parts")
+                    .jsonArray
+                    .single()
+                    .jsonObject
+                    .getValue("notes")
+                    .jsonArray
+                    .map { it.jsonObject }
+            assertEquals(listOf("a", "i"), exportedNotes.map { it.getValue("phoneme").jsonPrimitive.content })
+            assertEquals(listOf(false, true), exportedNotes.map { it.getValue("isProtected").jsonPrimitive.boolean })
+            assertFalse(ExportNotification.PhonemeResetRequiredV7 in output.notifications)
+
+            val noPhonemes = source.copy(tracks = listOf(track.copy(notes = notes.map { it.copy(phoneme = null) })))
+            val notifications = Format.Vprx.generator(noPhonemes, emptyList()).notifications
+            assertTrue(ExportNotification.PhonemeResetRequiredV7 in notifications)
+        }
+
+    @Test
     fun testGenerateWhenOriginalFileCannotBeRead() =
         GlobalScope.promise {
             val original = Format.Vprx.parser(listOf(twoNoteFile()), params)
@@ -322,10 +357,10 @@ class VprxTest {
             "Project/sequence.json",
             """
             {"tracks":[{"type":2,"name":"Voice","parts":[{"pos":0,"notes":[
-              {"pos":0,"duration":240,"number":60,"lyric":"a","directPitches":[
+              {"pos":0,"duration":240,"number":60,"lyric":"a","phoneme":"a","directPitches":[
                 {"pos":0,"value":0},{"pos":120,"value":35},{"pos":200,"value":"ZeroPitch"}
               ]},
-              {"pos":240,"duration":240,"number":62,"lyric":"i","directPitches":[
+              {"pos":240,"duration":240,"number":62,"lyric":"i","phoneme":"i","directPitches":[
                 {"pos":0,"value":0},{"pos":100,"value":-25},{"pos":200,"value":"ZeroPitch"}
               ]}
             ]}]}]}

@@ -841,6 +841,22 @@ enum class Strings(
             "Les phonèmes de toutes les notes ont été réglés sur \"a\". Veuillez utiliser \"Lyrics\" ->" +
                 " \"Convert Phonemes to Match Languages\" dans le menu de VOCALOID5 pour les réinitialiser.",
     ),
+    ExportNotificationPhonemeResetRequiredV7(
+        en =
+            "Phonemes of all notes were set to \"a\". Please use \"Job\" -> \"Convert Phonemes to Match Language\"" +
+                " in the menu of VOCALOID7 to reset them.",
+        ja =
+            "全てのノートの発音記号が\"a\"に設定されました。" +
+                "VOCALOID7のメニューから「ジョブ」->「発音記号を言語に合わせて変換」機能で発音記号をリセットしてください。",
+        zhCN = "所有音符的音素都被设为了\"a\"。请使用VOCALOID7菜单中的「任务」->「发音符号匹配」功能来重置音素。",
+        ru =
+            "Фонемы всех нот были установлены на \"a\"." +
+                " Пожалуйста, воспользуйтесь \"Job\" -> \"Convert Phonemes to Match Language\"" +
+                " в меню VOCALOID7 чтобы сбросить их.",
+        fr =
+            "Les phonèmes de toutes les notes ont été réglés sur \"a\". Veuillez utiliser \"Job\" ->" +
+                " \"Convert Phonemes to Match Language\" dans le menu de VOCALOID7 pour les réinitialiser.",
+    ),
     ExportNotificationTimeSignatureIgnored(
         en = "Could not convert time signatures to the target format.",
         ja = "拍子記号を出力することができませんでした。",

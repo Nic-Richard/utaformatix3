@@ -211,7 +211,10 @@ object Vprx {
         return ExportResult(
             zip.generateAsync(option).await() as Blob,
             Format.Vprx.getFileName(project.name),
-            listOfNotNull(ExportNotification.PitchDataExported.takeIf { convertPitch }),
+            listOfNotNull(
+                if (project.hasXSampaData) null else ExportNotification.PhonemeResetRequiredV7,
+                ExportNotification.PitchDataExported.takeIf { convertPitch },
+            ),
         )
     }
 
@@ -311,10 +314,10 @@ object Vprx {
         val phoneme = note.phoneme?.takeIf { it.isNotBlank() }
         val properties = toMutableMap()
         properties["lyric"] = JsonPrimitive(note.lyric)
-        if (phoneme != this["phoneme"]?.jsonPrimitive?.contentOrNull) {
-            properties["isProtected"] = JsonPrimitive(phoneme != null)
+        if (phoneme != null && phoneme != this["phoneme"]?.jsonPrimitive?.contentOrNull) {
+            properties["phoneme"] = JsonPrimitive(phoneme)
+            properties["isProtected"] = JsonPrimitive(true)
         }
-        if (phoneme != null) properties["phoneme"] = JsonPrimitive(phoneme) else properties.remove("phoneme")
         return JsonObject(properties)
     }
 
